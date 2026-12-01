@@ -67,6 +67,31 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
 .epocas summary{cursor:pointer;padding:12px 0;font:600 1.05rem var(--sans)}
 .epocas summary span{color:var(--muted);font-weight:400;margin-left:8px}
 .epocas .chips{margin-bottom:14px}
+/* ===== Mapa de campos y áreas de intervención ===== */
+.mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.mapbar input{flex:1 1 260px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.mapbar .etq{margin:0;flex-basis:100%}
+.vista{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.vista button{border:0;background:var(--surface);color:var(--ink);padding:10px 16px;font:600 1rem var(--sans);cursor:pointer}
+.vista button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.svgscroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+#svg{display:block;width:100%;min-width:860px;height:auto}
+#svg text{font-family:var(--sans);pointer-events:none}
+#svg .ctr{fill:var(--accent-ink);font-size:13px;font-weight:700}
+.enlace{fill:none;stroke:var(--lilac-line);stroke-width:1.5}
+.enlace.sel{stroke:var(--accent);stroke-width:2.5}
+.nodo{cursor:pointer;outline:none}
+.nodo circle{fill:var(--surface);stroke:var(--lilac-line);stroke-width:2.5}
+.nodo text{fill:var(--ink);font-size:10.5px;font-weight:600}
+.nodo:hover circle,.nodo:focus-visible circle{stroke:var(--accent);stroke-width:4}
+.nodo.sel circle{fill:var(--accent);stroke:var(--accent)}
+.nodo.sel text{fill:var(--accent-ink)}
+.nodo.dim{opacity:.25}
+.pill rect{fill:var(--lilac);stroke:var(--lilac-line)}
+.pill text{fill:var(--ink);font-size:12px;font-weight:600}
+.pill.hit rect{fill:var(--accent);stroke:var(--accent)}
+.pill.hit text{fill:var(--accent-ink)}
+mark{background:var(--lilac);color:inherit;border-radius:3px;padding:0 2px;outline:1px solid var(--lilac-line)}
 /* ===== Niveles ===== */
 .dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .caja{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
@@ -127,7 +152,7 @@ legend{font:700 1.05rem var(--serif);padding:0 6px}
       <span class="sep" aria-hidden="true"></span><span>Facultad de<br>Trabajo Social</span>
     </a>
     <nav aria-label="Secciones">
-      <a href="#inicio">Inicio</a><a href="#campo">Campo profesional</a><a href="#niveles">Niveles de acción</a><a href="#lineas">Líneas</a><a href="#campos">Áreas de acción</a><a href="#test">Descubre tu línea</a><a href="#egreso">Perfiles de egreso</a>
+      <a href="#inicio">Inicio</a><a href="#campo">Campo profesional</a><a href="#mapa">Mapa de campos</a><a href="#niveles">Niveles de acción</a><a href="#lineas">Líneas</a><a href="#campos">Áreas de acción</a><a href="#test">Descubre tu línea</a><a href="#egreso">Perfiles de egreso</a>
     </nav>
     <button id="tema" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
   </div>
@@ -142,26 +167,25 @@ legend{font:700 1.05rem var(--serif);padding:0 6px}
   <h1>Construcción de Trabajadores Sociales</h1>
   <div class="portada">
     <div class="intro">
-      <p class="lead">¡Te damos la bienvenida! .</p>
+      <p class="lead">¡Te damos la bienvenida!</p>
       <p>Campos y áreas de intervención: conoce hacia dónde puede llevarte tu formación.</p>
-</p>Saber de dónde viene el Trabajo Social nos ayuda a entender hacia dónde va. </p>
-      Esta plataforma forma parte de la Unidad 4, "Retos del Trabajo Social", y se centra en el subtema 4.2, "Campos y áreas de intervención".</p>
-</p>Aquí encontrarás los campos y áreas en los que hoy se ejerce la profesión y las perspectivas actuales de su quehacer, para que elijas tu camino formativo con mejor información.</p>
-    </p> Conecta tus materias optativas de 5.º a 9.º semestre con las cuatro Líneas de Profundización de la Facultad. Explora cómo cada asignatura se vincula con ámbitos reales de trabajo (hospitales, juzgados, comunidades, colectivos y organismos de derechos humanos) y descubre el perfil que mejor se adapta a tu vocación.</p>
+      <p>Saber de dónde viene el Trabajo Social nos ayuda a entender hacia dónde va.</p>
+      <p>Esta plataforma forma parte de la Unidad 4, “Retos del Trabajo Social”, y se centra en el subtema 4.2, “Campos y áreas de intervención”.</p>
+      <p>Aquí encontrarás los campos y áreas en los que hoy se ejerce la profesión y las perspectivas actuales de su quehacer, para que elijas tu camino formativo con mejor información.</p>
+      <p>Conecta tus materias optativas de 5.º a 9.º semestre con las cuatro Líneas de Profundización de la Facultad. Explora cómo cada asignatura se vincula con ámbitos reales de trabajo (hospitales, juzgados, comunidades, colectivos y organismos de derechos humanos) y descubre el perfil que mejor se adapta a tu vocación.</p>
       <p>Elige una línea para ver su enfoque, sus materias, las instituciones donde se ejerce la profesión y los perfiles de egreso que desarrolla.</p>
     </div>
     <figure class="vert"><img src="torre-rectoria.jpg" alt="Torre de Rectoría de la UNAM, en Ciudad Universitaria"><figcaption>Torre de Rectoría, Ciudad Universitaria</figcaption></figure>
   </div>
- <figure class="ancha">
-    <img src="./fachada-facultad.png" alt="Fachada de la Facultad">
-    <figcaption>Facultad de Trabajo Social</figcaption>
-</figure>
+  <figure class="ancha"><img src="fachada-facultad.jpg" alt="Fachada de la Facultad de Trabajo Social con su nombre iluminado de noche"><figcaption>Facultad de Trabajo Social</figcaption></figure>
   <div class="entradas" id="entradas"></div>
   <p style="margin-top:20px"><a class="btn" href="#test">Hacer el test de orientación</a></p>
 </div></section>
 
 <section id="campo"><div class="wrap">
   <h2>Campo profesional</h2>
+  <div class="caja"><h3>Qué es el Trabajo Social</h3><p style="margin:0">Para Valero Chávez, el Trabajo Social es una disciplina que estudia al hombre en su situación social, mediante una tecnología social que permite determinar sus necesidades y carencias y promover su atención para lograr su bienestar social.</p></div>
+  <h3 style="margin-top:1.6em">Qué es el campo</h3>
   <p>Según Valero Chávez (pp. 134-135), el campo es el conjunto de condiciones que hacen posible un acontecimiento, o el límite de validez y aplicabilidad de un objeto de conocimiento. Aplicado al Trabajo Social:</p>
   <div class="dos">
     <div class="caja"><h3>Clave conceptual y operativa</h3><p>Sirve para determinar las necesidades de formación y actualización de los trabajadores sociales y adecuarlas a las exigencias del desarrollo nacional.</p></div>
@@ -171,6 +195,24 @@ legend{font:700 1.05rem var(--serif);padding:0 6px}
   <h3 style="margin-top:1.6em">Funciones genéricas</h3>
   <p>Dentro de ese campo se señalan cinco funciones genéricas, que se ejercen en las distintas áreas de acción:</p>
   <ol class="funciones" role="list"><li>Investigación social</li><li>Orientación y gestoría</li><li>Administración</li><li>Educación social</li><li>Organización y promoción social</li></ol>
+  <h3 style="margin-top:1.8em">De los campos a las áreas de acción</h3>
+  <p>El campo es el espacio amplio, definido por la intervención en lo social y por la política social. Las áreas de acción son sus divisiones concretas, es decir, los ámbitos (instituciones, sectores o poblaciones) donde se ejercen las funciones genéricas. Cambian según la época y las necesidades sociales.</p>
+  <p><b>Evolución por autor y década.</b> La comparación muestra cómo se fueron ampliando las áreas: de la asistencia hospitalaria y escolar de los años cuarenta a la promoción sociocultural y los derechos humanos.</p>
+  <div class="epocas" id="epocas"></div>
+  <p style="margin-top:16px">Para ver cómo se organizan hoy los campos y sus áreas, consulta el <a href="#mapa">mapa de campos y áreas de intervención</a>.</p>
+</div></section>
+
+<section id="mapa"><div class="wrap">
+  <h2>Mapa de campos y áreas de intervención</h2>
+  <p>Trece campos profesionales con sus áreas de intervención. Elige un campo en el mapa o en la lista para ver sus áreas y las líneas de profundización con las que se relaciona.</p>
+  <div class="mapbar">
+    <input id="q" type="search" placeholder="Buscar campo o área (por ejemplo, inclusión o peritaje)" aria-label="Buscar campo o área de intervención">
+    <div class="vista" role="group" aria-label="Tipo de vista"><button type="button" id="v-mapa" aria-pressed="true">Mapa</button><button type="button" id="v-lista" aria-pressed="false">Lista</button></div>
+    <p id="conteo" class="etq" role="status"></p>
+  </div>
+  <div id="vmapa"><div class="svgscroll"><svg id="svg" viewBox="-580 -350 1160 700" role="group" aria-label="Mapa radial de campos profesionales"></svg></div></div>
+  <div id="vlista" class="epocas" hidden></div>
+  <aside id="ficha" class="detalle" aria-live="polite" style="margin-top:16px"></aside>
 </div></section>
 
 <section id="niveles"><div class="wrap">
@@ -190,12 +232,11 @@ legend{font:700 1.05rem var(--serif);padding:0 6px}
 
 <section id="campos"><div class="wrap">
   <h2>Áreas de acción y competencias</h2>
-  <p>Selecciona un área laboral para ver dónde se ejerce, qué competencias se ponen en juego y con qué líneas se relaciona.</p>
+  <p>Estas son las nueve áreas profesionales con las que se vinculan las materias optativas. Selecciona una para ver dónde se ejerce, qué competencias se ponen en juego y con qué líneas se relaciona.</p>
   <div class="campos"><div class="lista" id="lista-campos" role="group" aria-label="Áreas laborales"></div><div class="detalle" id="detalle" aria-live="polite"></div></div>
-  <h3 style="margin-top:2em">Cómo han cambiado las áreas de acción</h3>
-  <p>El campo es el espacio amplio, definido por la intervención en lo social y por la política social. Las áreas son sus divisiones concretas, es decir, los ámbitos (instituciones, sectores o poblaciones) donde se ejercen las funciones. Cambian según la época y las necesidades sociales. La comparación por autor y década muestra cómo se fueron ampliando: de la asistencia hospitalaria y escolar de los años cuarenta a la promoción sociocultural y los derechos humanos.</p>
-  <div class="epocas" id="epocas"></div>
-  <div class="caja" style="margin-top:16px"><h3>Definición de Trabajo Social</h3><p style="margin:0">Para Valero Chávez, el Trabajo Social es una disciplina que estudia al hombre en su situación social, mediante una tecnología social que permite determinar sus necesidades y carencias y promover su atención para lograr su bienestar social.</p></div>
+  
+  
+  
 </div></section>
 
 <section id="test"><div class="wrap">
@@ -361,6 +402,97 @@ const EPOCAS=[
 ["Kisnerman","Años 80",["Salud","Justicia","Educación","Empresas","Migraciones","Minoridad y familia","Promoción comunitaria","Vivienda y urbanismo","Seguridad social"]],
 ["Valero Chávez","",["Sector salud (médico hospitalario, psiquiátrico)","Educación","Asistencial","Vivienda","Empleo","Prevención y readaptación","Docencia","Investigación","Desarrollo rural y municipal","Promoción sociocultural","Derechos humanos"]]];
 $("#epocas").innerHTML=EPOCAS.map((e,i)=>`<details${i===0?" open":""}><summary>${e[0]}${e[1]?`<span>${e[1]}</span>`:""}</summary><ul class="chips">${li(e[2])}</ul></details>`).join("");
+
+/* ===== Mapa de campos y áreas de intervención (subtema 4.2) ===== */
+/* [campo, áreas de intervención, líneas relacionadas (orientativo)] */
+const CAMPOS=[
+["Salud",["Salud pública","Salud mental","Salud hospitalaria","Salud comunitaria","Cuidados paliativos","Rehabilitación"],[0]],
+["Educación",["Orientación educativa","Inclusión","Deserción escolar","Violencia escolar","Educación especial"],[3]],
+["Jurídico",["Atención a víctimas","Justicia para adolescentes","Reinserción social","Peritaje social","Mediación"],[1]],
+["Asistencia social",["Atención a personas mayores","Infancia","Familias","Personas en situación de calle"],[2,3]],
+["Seguridad social",["Pensiones","Jubilaciones","Prestaciones sociales","Riesgos de trabajo"],[2]],
+["Desarrollo social",["Pobreza","Programas sociales","Bienestar social","Participación ciudadana"],[2]],
+["Desarrollo comunitario",["Organización comunitaria","Autogestión","Fortalecimiento del tejido social"],[2]],
+["Laboral y empresarial",["Bienestar laboral","Clima organizacional","Relaciones laborales","Seguridad e higiene"],[2]],
+["Medio ambiente",["Educación ambiental","Sustentabilidad","Gestión comunitaria de recursos naturales"],[0]],
+["Vivienda y hábitat",["Vivienda digna","Mejoramiento urbano","Desplazamiento territorial"],[2]],
+["Derechos humanos",["Discriminación","Igualdad","Inclusión","Defensa y promoción de derechos"],[1,3]],
+["Protección civil",["Prevención de riesgos","Atención a desastres","Reconstrucción comunitaria"],[0]],
+["Investigación social",["Investigación diagnóstica","Investigación aplicada","Evaluación de programas sociales"],[0,2]]];
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let cSel=0,cQ="";
+const coincide=c=>!cQ||[c[0],...c[1]].some(t=>norm(t).includes(norm(cQ)));
+const marcar=t=>{if(!cQ)return t;const i=norm(t).indexOf(norm(cQ));return i<0?t:t.slice(0,i)+"<mark>"+t.slice(i,i+cQ.length)+"</mark>"+t.slice(i+cQ.length);};
+const lineasRel=c=>`<ul class="chips">${c[2].map(j=>`<li><button type="button" data-l="${j}">Línea ${j+1}: ${LINEAS[j].n}</button></li>`).join("")}</ul>`;
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const svg=$("#svg"),gS=el("g",{},svg);
+el("circle",{r:62,fill:"var(--accent)"},svg);
+[["Campos",-2],["profesionales",14]].forEach(([t,y])=>{el("text",{class:"ctr","text-anchor":"middle",y},svg).textContent=t;});
+const gL=el("g",{},svg),gA=el("g",{},svg),gN=el("g",{},svg),R=235;
+const nodos=CAMPOS.map((c,i)=>{
+  const a=i/CAMPOS.length*2*Math.PI-Math.PI/2,x=Math.cos(a)*R,y=Math.sin(a)*R;
+  el("path",{class:"enlace",d:`M0 0L${x} ${y}`},gS);
+  const g=el("g",{class:"nodo",transform:`translate(${x},${y})`,role:"button",tabindex:"0","aria-label":`${c[0]}, ${c[1].length} áreas`},gN);
+  el("circle",{r:42},g);
+  const ls=[];c[0].split(" ").forEach(p=>{const u=ls.length-1;if(u>=0&&(ls[u]+" "+p).length<=11)ls[u]+=" "+p;else ls.push(p);});
+  ls.forEach((t,k)=>{el("text",{"text-anchor":"middle",y:(k-(ls.length-1)/2)*13+4},g).textContent=t;});
+  g.addEventListener("click",()=>{cSel=i;pintar();});
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cSel=i;pintar();}});
+  return {g,x,y};
+});
+function pintar(){
+  nodos.forEach((n,i)=>{n.g.classList.toggle("sel",i===cSel);n.g.classList.toggle("dim",!coincide(CAMPOS[i]));n.g.setAttribute("aria-pressed",i===cSel);});
+  gL.innerHTML="";gA.innerHTML="";
+  const c=CAMPOS[cSel],n=nodos[cSel],lado=n.x<0?-1:1,h=30,y0=n.y-c[1].length*h/2+h/2;
+  c[1].forEach((a,k)=>{
+    const w=a.length*6+24,py=y0+k*h,x0=lado>0?290:-290-w,xe=lado>0?290:-290;
+    el("path",{class:"enlace sel",d:`M${n.x} ${n.y}C${n.x+lado*60} ${n.y},${xe-lado*60} ${py},${xe} ${py}`},gL);
+    const p=el("g",{class:"pill"+(cQ&&norm(a).includes(norm(cQ))?" hit":"")},gA);
+    el("rect",{x:x0,y:py-13,width:w,height:26,rx:13},p);
+    el("text",{x:x0+12,y:py+4},p).textContent=a;
+  });
+  const cruces=c[1].flatMap(a=>CAMPOS.map((o,j)=>j!==cSel&&o[1].some(z=>norm(z)===norm(a))?[a,j]:null).filter(Boolean));
+  $("#ficha").innerHTML=`<h3 style="margin-top:0">${marcar(c[0])}</h3><p class="etq">${c[1].length} áreas de intervención</p>
+  <ul class="chips">${li(c[1].map(marcar))}</ul>
+  <h3>Líneas de Profundización relacionadas (orientativo)</h3>${lineasRel(c)}
+  ${cruces.length?`<p>${cruces.map(([a,j])=>`El área ${a} también aparece en <button type="button" class="btn sec" data-c="${j}">${CAMPOS[j][0]}</button>.`).join(" ")}</p>`:""}
+  <div class="acciones"><button class="btn sec" type="button" id="c-ant">Campo anterior</button><button class="btn sec" type="button" id="c-sig">Campo siguiente</button><button class="btn sec" type="button" id="c-copiar">Copiar ficha</button></div>`;
+  pintarLista();resumen();
+}
+function pintarLista(){
+  const v=CAMPOS.filter(coincide);
+  $("#vlista").innerHTML=v.length?v.map(c=>`<details${cQ?" open":""}><summary>${marcar(c[0])}<span>${c[1].length} áreas</span></summary><ul class="chips">${li(c[1].map(marcar))}</ul><p class="etq">Líneas relacionadas (orientativo)</p>${lineasRel(c)}</details>`).join(""):`<p>No hay coincidencias. Prueba con “salud”, “inclusión” o “comunitaria”.</p>`;
+}
+function resumen(){
+  const v=CAMPOS.filter(coincide);
+  $("#conteo").textContent=`${v.length} de ${CAMPOS.length} campos · ${v.reduce((s,c)=>s+c[1].length,0)} áreas`;
+}
+$("#q").addEventListener("input",e=>{
+  cQ=e.target.value.trim();
+  const v=CAMPOS.findIndex(coincide);
+  if(v>=0&&!coincide(CAMPOS[cSel]))cSel=v;
+  pintar();
+});
+function vista(m){
+  $("#vmapa").hidden=m!=="mapa";$("#vlista").hidden=m!=="lista";
+  $("#v-mapa").setAttribute("aria-pressed",m==="mapa");$("#v-lista").setAttribute("aria-pressed",m==="lista");
+}
+$("#v-mapa").addEventListener("click",()=>vista("mapa"));
+$("#v-lista").addEventListener("click",()=>vista("lista"));
+$("#ficha").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c!==undefined){cSel=+b.dataset.c;pintar();return;}
+  if(b.id==="c-ant"||b.id==="c-sig"){cSel=(cSel+(b.id==="c-sig"?1:-1)+CAMPOS.length)%CAMPOS.length;pintar();return;}
+  if(b.id==="c-copiar"){
+    const c=CAMPOS[cSel],txt=`Campo profesional: ${c[0]}\nÁreas de intervención:\n${c[1].map(a=>"- "+a).join("\n")}`;
+    try{await navigator.clipboard.writeText(txt);}catch(_){const t=document.createElement("textarea");t.value=txt;t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();try{document.execCommand("copy");}catch(__){}t.remove();}
+    $("#conteo").textContent="Ficha copiada.";setTimeout(resumen,2000);
+  }
+});
+/* En pantallas angostas el mapa se desplaza horizontalmente; se abre primero la lista */
+vista(matchMedia("(max-width:760px)").matches?"lista":"mapa");
+pintar();
 
 mostrarLinea(0,false);mostrarArea(0,false);
 </script>
