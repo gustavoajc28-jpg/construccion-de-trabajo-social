@@ -92,6 +92,24 @@ figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
 .pill.hit rect{fill:var(--accent);stroke:var(--accent)}
 .pill.hit text{fill:var(--accent-ink)}
 mark{background:var(--lilac);color:inherit;border-radius:3px;padding:0 2px;outline:1px solid var(--lilac-line)}
+/* ===== Colores por campo en el mapa ===== */
+:root{--cl:30%;--pl:94%;--cink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cl:66%;--pl:22%;--cink:#15121f}}
+:root[data-theme="dark"]{--cl:66%;--pl:22%;--cink:#15121f}
+[style*="--h"]{--c:hsl(var(--h) 62% var(--cl));--t:hsl(var(--h) 55% var(--pl))}
+.chips li>button{background:none;border:0;padding:0;border-radius:0;color:inherit}
+.nodo circle,.nodo:hover circle,.nodo:focus-visible circle{stroke:var(--c)}
+.nodo.sel circle{fill:var(--c)}
+.nodo.sel text{fill:var(--cink)}
+.enlace[style]{stroke:var(--c);stroke-opacity:.35}
+.enlace.sel[style]{stroke-opacity:1}
+.pill rect{fill:var(--t);stroke:var(--c)}
+.pill.hit rect{fill:var(--c)}
+.pill.hit text{fill:var(--cink)}
+#ficha{border-left:6px solid var(--c)}
+#ficha ul.chips:first-of-type li,#vlista ul.chips:first-of-type li,.chips li.cc{background:var(--t);border-color:var(--c)}
+.chips li.cc{border-left-width:6px}
+#vlista details{border-left:6px solid var(--c)}
 /* ===== Niveles ===== */
 .dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .caja{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
@@ -219,8 +237,8 @@ legend{font:700 1.05rem var(--serif);padding:0 6px}
   <h2>Niveles de acción</h2>
   <p>El Trabajo Social es una disciplina y profesión de las ciencias sociales orientada al diagnóstico, la intervención, la gestión y la evaluación de problemáticas que afectan a individuos, grupos y comunidades, en favor de los derechos humanos, la justicia social y el bienestar colectivo. Su ejercicio se organiza en dos niveles.</p>
   <div class="dos">
-    <div class="caja"><h3>Nivel macro: cuatro Líneas de Profundización</h3><p>Ejes rectores y áreas académicas de especialización que establece el plan de estudios.</p><ul id="lista-lineas"></ul></div>
-    <div class="caja"><h3>Nivel operativo y laboral: nueve áreas profesionales</h3><p>Ramas de inserción laboral donde se ubican las instituciones y con las que se vinculan las materias.</p><ul id="lista-areas"></ul></div>
+    <div class="caja"><h3>Nivel macro: cuatro Líneas de Profundización</h3><p>Ejes rectores y áreas académicas de especialización que establece el plan de estudios. Debajo de cada línea están los campos del mapa con los que se relaciona (orientativo).</p><div id="niv-lineas"></div></div>
+    <div class="caja"><h3>Nivel operativo y laboral</h3><p>Ramas de inserción laboral donde se ubican las instituciones y con las que se vinculan las materias. El mapa lo desglosa en <b id="niv-n">13</b> campos profesionales y <b id="niv-a">51</b> áreas de intervención.</p><ul class="chips" id="niv-campos"></ul><h4 style="margin:16px 0 6px">Las nueve áreas profesionales del plan de estudios</h4><ul id="lista-areas"></ul></div>
   </div>
 </div></section>
 
@@ -303,7 +321,7 @@ let lineaActual=0,areaActual=0;
 
 /* ===== Inicio y niveles ===== */
 $("#entradas").innerHTML=LINEAS.map((l,i)=>`<button class="entrada" type="button" data-l="${i}"><b>${l.n}</b><span>Ver materias y áreas de acción</span></button>`).join("");
-$("#lista-lineas").innerHTML=li(LINEAS.map(l=>l.n));
+
 $("#lista-areas").innerHTML=li(AREAS.map(a=>a.n));
 
 /* ===== Pestañas de líneas (con teclado: flechas, Inicio, Fin) ===== */
@@ -420,6 +438,7 @@ const CAMPOS=[
 ["Protección civil",["Prevención de riesgos","Atención a desastres","Reconstrucción comunitaria"],[0]],
 ["Investigación social",["Investigación diagnóstica","Investigación aplicada","Evaluación de programas sociales"],[0,2]]];
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const HUES=[345,215,265,36,190,150,172,240,84,22,320,4,285]; /* un matiz por campo, en el mismo orden de CAMPOS */
 let cSel=0,cQ="";
 const coincide=c=>!cQ||[c[0],...c[1]].some(t=>norm(t).includes(norm(cQ)));
 const marcar=t=>{if(!cQ)return t;const i=norm(t).indexOf(norm(cQ));return i<0?t:t.slice(0,i)+"<mark>"+t.slice(i,i+cQ.length)+"</mark>"+t.slice(i+cQ.length);};
@@ -432,8 +451,9 @@ el("circle",{r:62,fill:"var(--accent)"},svg);
 const gL=el("g",{},svg),gA=el("g",{},svg),gN=el("g",{},svg),R=235;
 const nodos=CAMPOS.map((c,i)=>{
   const a=i/CAMPOS.length*2*Math.PI-Math.PI/2,x=Math.cos(a)*R,y=Math.sin(a)*R;
-  el("path",{class:"enlace",d:`M0 0L${x} ${y}`},gS);
+  el("path",{class:"enlace",style:"--h:"+HUES[i],d:`M0 0L${x} ${y}`},gS);
   const g=el("g",{class:"nodo",transform:`translate(${x},${y})`,role:"button",tabindex:"0","aria-label":`${c[0]}, ${c[1].length} áreas`},gN);
+  g.style.setProperty("--h",HUES[i]);
   el("circle",{r:42},g);
   const ls=[];c[0].split(" ").forEach(p=>{const u=ls.length-1;if(u>=0&&(ls[u]+" "+p).length<=11)ls[u]+=" "+p;else ls.push(p);});
   ls.forEach((t,k)=>{el("text",{"text-anchor":"middle",y:(k-(ls.length-1)/2)*13+4},g).textContent=t;});
@@ -447,12 +467,13 @@ function pintar(){
   const c=CAMPOS[cSel],n=nodos[cSel],lado=n.x<0?-1:1,h=30,y0=n.y-c[1].length*h/2+h/2;
   c[1].forEach((a,k)=>{
     const w=a.length*6+24,py=y0+k*h,x0=lado>0?290:-290-w,xe=lado>0?290:-290;
-    el("path",{class:"enlace sel",d:`M${n.x} ${n.y}C${n.x+lado*60} ${n.y},${xe-lado*60} ${py},${xe} ${py}`},gL);
-    const p=el("g",{class:"pill"+(cQ&&norm(a).includes(norm(cQ))?" hit":"")},gA);
+    el("path",{class:"enlace sel",style:"--h:"+HUES[cSel],d:`M${n.x} ${n.y}C${n.x+lado*60} ${n.y},${xe-lado*60} ${py},${xe} ${py}`},gL);
+    const p=el("g",{class:"pill"+(cQ&&norm(a).includes(norm(cQ))?" hit":""),style:"--h:"+HUES[cSel]},gA);
     el("rect",{x:x0,y:py-13,width:w,height:26,rx:13},p);
     el("text",{x:x0+12,y:py+4},p).textContent=a;
   });
   const cruces=c[1].flatMap(a=>CAMPOS.map((o,j)=>j!==cSel&&o[1].some(z=>norm(z)===norm(a))?[a,j]:null).filter(Boolean));
+  $("#ficha").style.setProperty("--h",HUES[cSel]);
   $("#ficha").innerHTML=`<h3 style="margin-top:0">${marcar(c[0])}</h3><p class="etq">${c[1].length} áreas de intervención</p>
   <ul class="chips">${li(c[1].map(marcar))}</ul>
   <h3>Líneas de Profundización relacionadas (orientativo)</h3>${lineasRel(c)}
@@ -462,7 +483,7 @@ function pintar(){
 }
 function pintarLista(){
   const v=CAMPOS.filter(coincide);
-  $("#vlista").innerHTML=v.length?v.map(c=>`<details${cQ?" open":""}><summary>${marcar(c[0])}<span>${c[1].length} áreas</span></summary><ul class="chips">${li(c[1].map(marcar))}</ul><p class="etq">Líneas relacionadas (orientativo)</p>${lineasRel(c)}</details>`).join(""):`<p>No hay coincidencias. Prueba con “salud”, “inclusión” o “comunitaria”.</p>`;
+  $("#vlista").innerHTML=v.length?v.map(c=>`<details style="--h:${HUES[CAMPOS.indexOf(c)]}"${cQ?" open":""}><summary>${marcar(c[0])}<span>${c[1].length} áreas</span></summary><ul class="chips">${li(c[1].map(marcar))}</ul><p class="etq">Líneas relacionadas (orientativo)</p>${lineasRel(c)}</details>`).join(""):`<p>No hay coincidencias. Prueba con “salud”, “inclusión” o “comunitaria”.</p>`;
 }
 function resumen(){
   const v=CAMPOS.filter(coincide);
@@ -490,6 +511,14 @@ $("#ficha").addEventListener("click",async e=>{
     $("#conteo").textContent="Ficha copiada.";setTimeout(resumen,2000);
   }
 });
+/* ===== Niveles de acción a partir del mapa ===== */
+const chipC=i=>`<li class="cc" style="--h:${HUES[i]}"><button type="button" class="chip-c" data-c="${i}">${CAMPOS[i][0]}</button></li>`;
+$("#niv-lineas").innerHTML=LINEAS.map((l,j)=>`<h4 style="margin:14px 0 6px">Línea ${j+1}: ${l.n}</h4><ul class="chips">${CAMPOS.map((c,i)=>c[2].includes(j)?chipC(i):"").join("")}</ul>`).join("");
+$("#niv-campos").innerHTML=CAMPOS.map((c,i)=>chipC(i)).join("");
+$("#niv-n").textContent=CAMPOS.length;
+$("#niv-a").textContent=CAMPOS.reduce((s,c)=>s+c[1].length,0);
+/* Un clic en un campo de "Niveles de acción" lo abre en el mapa */
+document.addEventListener("click",e=>{const b=e.target.closest(".chip-c");if(!b)return;cSel=+b.dataset.c;pintar();$("#mapa").scrollIntoView();});
 /* En pantallas angostas el mapa se desplaza horizontalmente; se abre primero la lista */
 vista(matchMedia("(max-width:760px)").matches?"lista":"mapa");
 pintar();
