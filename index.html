@@ -110,6 +110,19 @@ mark{background:var(--lilac);color:inherit;border-radius:3px;padding:0 2px;outli
 #ficha ul.chips:first-of-type li,#vlista ul.chips:first-of-type li,.chips li.cc{background:var(--t);border-color:var(--c)}
 .chips li.cc{border-left-width:6px}
 #vlista details{border-left:6px solid var(--c)}
+/* ===== Íconos y esquema ===== */
+.ico{fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nodo.sel .ico{stroke:var(--cink)}
+.ico-h{vertical-align:-4px;margin-right:6px;color:var(--c,var(--accent))}
+.chips li.cc .ico-h{vertical-align:-3px;margin-right:4px}
+.capas{display:grid;gap:6px;justify-items:center;margin:20px 0 24px}
+.capa{text-align:center;border-radius:8px;padding:10px 16px;border:1px solid var(--lilac-line)}
+.capa b{font:700 1.5rem var(--serif);margin-right:6px}
+.capa span{display:block;font-size:.9rem}
+.capa.c1{width:62%;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.capa.c2{width:82%;background:var(--lilac)}
+.capa.c3{width:100%;background:var(--surface)}
+@media(max-width:560px){.capa.c1,.capa.c2{width:100%}}
 /* ===== Niveles ===== */
 .dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .caja{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:20px}
@@ -236,6 +249,11 @@ legend{font:700 1.05rem var(--serif);padding:0 6px}
 <section id="niveles"><div class="wrap">
   <h2>Niveles de acción</h2>
   <p>El Trabajo Social es una disciplina y profesión de las ciencias sociales orientada al diagnóstico, la intervención, la gestión y la evaluación de problemáticas que afectan a individuos, grupos y comunidades, en favor de los derechos humanos, la justicia social y el bienestar colectivo. Su ejercicio se organiza en dos niveles.</p>
+  <div class="capas" role="img" aria-label="Esquema en capas: cuatro líneas de profundización, trece campos profesionales y cincuenta y un áreas de intervención">
+    <div class="capa c1"><b id="esq-l">4</b>Líneas de Profundización<span>Nivel macro: la formación</span></div>
+    <div class="capa c2"><b id="esq-c">13</b>Campos profesionales<span>Nivel operativo y laboral</span></div>
+    <div class="capa c3"><b id="esq-a">51</b>Áreas de intervención<span>Ámbitos concretos de ejercicio</span></div>
+  </div>
   <div class="dos">
     <div class="caja"><h3>Nivel macro: cuatro Líneas de Profundización</h3><p>Ejes rectores y áreas académicas de especialización que establece el plan de estudios. Debajo de cada línea están los campos del mapa con los que se relaciona (orientativo).</p><div id="niv-lineas"></div></div>
     <div class="caja"><h3>Nivel operativo y laboral</h3><p>Ramas de inserción laboral donde se ubican las instituciones y con las que se vinculan las materias. El mapa lo desglosa en <b id="niv-n">13</b> campos profesionales y <b id="niv-a">51</b> áreas de intervención.</p><ul class="chips" id="niv-campos"></ul><h4 style="margin:16px 0 6px">Las nueve áreas profesionales del plan de estudios</h4><ul id="lista-areas"></ul></div>
@@ -338,7 +356,7 @@ function mostrarLinea(i,ir){
   LINEAS.forEach((_,j)=>{const t=$("#t"+j);t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1;});
   $("#panel").setAttribute("aria-labelledby","t"+i);
   const rel=AREAS.map((a,j)=>a.lin.includes(i)?`<li><button type="button" data-a="${j}">${a.n}</button></li>`:"").join("");
-  $("#panel").innerHTML=`<h3 style="margin-top:0">${l.n}</h3><p><b>Enfoque.</b> ${l.enf}</p>
+  $("#panel").innerHTML=`<h3 style="margin-top:0">${l.n}</h3><p><b>Enfoque.</b> ${l.enf}</p>${l.img?`<figure class="ancha"><img src="${l.img}" alt="${l.alt}"><figcaption>${l.cap||""}</figcaption></figure>`:""}
   <h3>Materias intermedias clave (5.º y 6.º semestre)</h3><ul class="chips">${li(l.int)}</ul>
   <h3>Materias de profundización (7.º a 9.º semestre)</h3><ul class="chips">${li(l.pro)}</ul>
   <h3>Instituciones y espacios laborales</h3><ul class="chips">${li(l.ins)}</ul>
@@ -419,7 +437,7 @@ const EPOCAS=[
 ["Ander Egg","Años 70",["Salud y hospitales","Bienestar familiar","Protección al menor","Vivienda","Desarrollo comunitario y rural","Seguridad social","Beneficencia","Sindical"]],
 ["Kisnerman","Años 80",["Salud","Justicia","Educación","Empresas","Migraciones","Minoridad y familia","Promoción comunitaria","Vivienda y urbanismo","Seguridad social"]],
 ["Valero Chávez","",["Sector salud (médico hospitalario, psiquiátrico)","Educación","Asistencial","Vivienda","Empleo","Prevención y readaptación","Docencia","Investigación","Desarrollo rural y municipal","Promoción sociocultural","Derechos humanos"]]];
-$("#epocas").innerHTML=EPOCAS.map((e,i)=>`<details${i===0?" open":""}><summary>${e[0]}${e[1]?`<span>${e[1]}</span>`:""}</summary><ul class="chips">${li(e[2])}</ul></details>`).join("");
+/* (el acordeón por décadas se dibuja después de definir los íconos) */
 
 /* ===== Mapa de campos y áreas de intervención (subtema 4.2) ===== */
 /* [campo, áreas de intervención, líneas relacionadas (orientativo)] */
@@ -439,6 +457,24 @@ const CAMPOS=[
 ["Investigación social",["Investigación diagnóstica","Investigación aplicada","Evaluación de programas sociales"],[0,2]]];
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const HUES=[345,215,265,36,190,150,172,240,84,22,320,4,285]; /* un matiz por campo, en el mismo orden de CAMPOS */
+/* Íconos propios (trazo simple, 24×24), uno por campo en el mismo orden de CAMPOS; el último es una cruz para la década de los 40 */
+const ICONOS=[
+"<path d='M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z'/><path d='M7 12.5h2l1.5-3 2 5 1.5-2h3'/>",
+"<path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5'/>",
+"<path d='M12 4v16M7 20h10M5 7h14'/><path d='M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z'/>",
+"<path d='M12 12s-4-2.5-4-5.3A2.3 2.3 0 0 1 12 6a2.3 2.3 0 0 1 4 .7C16 9.5 12 12 12 12z'/><path d='M4 16c2 3 5 4 8 4s6-1 8-4'/>",
+"<path d='M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z'/><path d='M8.5 12l2.5 2.5 4.5-5'/>",
+"<path d='M3 17l6-6 4 4 8-8'/><path d='M15 7h6v6'/>",
+"<circle cx='9' cy='8' r='3'/><path d='M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6'/><circle cx='17' cy='9' r='2.5'/><path d='M17 14c2.5 0 4.5 2 4.5 5'/>",
+"<rect x='3' y='7' width='18' height='13' rx='2'/><path d='M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18'/>",
+"<path d='M5 19C5 10 10 5 20 4c0 10-5 15-13 15z'/><path d='M5 19c2-5 5-8 9-10'/>",
+"<path d='M3 11l9-8 9 8'/><path d='M5 10v10h14V10M10 20v-6h4v6'/>",
+"<circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'/>",
+"<path d='M12 3l10 18H2z'/><path d='M12 10v5M12 18v.5'/>",
+"<circle cx='10.5' cy='10.5' r='6.5'/><path d='M15.5 15.5L21 21'/>",
+"<rect x='4' y='4' width='16' height='16' rx='3'/><path d='M12 8v8M8 12h8'/>"];
+const ic=(i,s=22)=>`<svg class="ico-h" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[i]}</svg>`;
+$("#epocas").innerHTML=EPOCAS.map((e,i)=>`<details${i===0?" open":""}><summary>${ic([13,6,7,9,2,10][i],20)}${e[0]}${e[1]?`<span>${e[1]}</span>`:""}</summary><ul class="chips">${li(e[2])}</ul></details>`).join("");
 let cSel=0,cQ="";
 const coincide=c=>!cQ||[c[0],...c[1]].some(t=>norm(t).includes(norm(cQ)));
 const marcar=t=>{if(!cQ)return t;const i=norm(t).indexOf(norm(cQ));return i<0?t:t.slice(0,i)+"<mark>"+t.slice(i,i+cQ.length)+"</mark>"+t.slice(i+cQ.length);};
@@ -454,9 +490,10 @@ const nodos=CAMPOS.map((c,i)=>{
   el("path",{class:"enlace",style:"--h:"+HUES[i],d:`M0 0L${x} ${y}`},gS);
   const g=el("g",{class:"nodo",transform:`translate(${x},${y})`,role:"button",tabindex:"0","aria-label":`${c[0]}, ${c[1].length} áreas`},gN);
   g.style.setProperty("--h",HUES[i]);
-  el("circle",{r:42},g);
+  el("circle",{r:46},g);
+  el("g",{class:"ico",transform:"translate(-10 -34) scale(.85)"},g).innerHTML=ICONOS[i];
   const ls=[];c[0].split(" ").forEach(p=>{const u=ls.length-1;if(u>=0&&(ls[u]+" "+p).length<=11)ls[u]+=" "+p;else ls.push(p);});
-  ls.forEach((t,k)=>{el("text",{"text-anchor":"middle",y:(k-(ls.length-1)/2)*13+4},g).textContent=t;});
+  ls.forEach((t,k)=>{el("text",{"text-anchor":"middle",y:(k-(ls.length-1)/2)*13+12},g).textContent=t;});
   g.addEventListener("click",()=>{cSel=i;pintar();});
   g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cSel=i;pintar();}});
   return {g,x,y};
@@ -474,7 +511,7 @@ function pintar(){
   });
   const cruces=c[1].flatMap(a=>CAMPOS.map((o,j)=>j!==cSel&&o[1].some(z=>norm(z)===norm(a))?[a,j]:null).filter(Boolean));
   $("#ficha").style.setProperty("--h",HUES[cSel]);
-  $("#ficha").innerHTML=`<h3 style="margin-top:0">${marcar(c[0])}</h3><p class="etq">${c[1].length} áreas de intervención</p>
+  $("#ficha").innerHTML=`<h3 style="margin-top:0">${ic(cSel)}${marcar(c[0])}</h3><p class="etq">${c[1].length} áreas de intervención</p>
   <ul class="chips">${li(c[1].map(marcar))}</ul>
   <h3>Líneas de Profundización relacionadas (orientativo)</h3>${lineasRel(c)}
   ${cruces.length?`<p>${cruces.map(([a,j])=>`El área ${a} también aparece en <button type="button" class="btn sec" data-c="${j}">${CAMPOS[j][0]}</button>.`).join(" ")}</p>`:""}
@@ -483,7 +520,7 @@ function pintar(){
 }
 function pintarLista(){
   const v=CAMPOS.filter(coincide);
-  $("#vlista").innerHTML=v.length?v.map(c=>`<details style="--h:${HUES[CAMPOS.indexOf(c)]}"${cQ?" open":""}><summary>${marcar(c[0])}<span>${c[1].length} áreas</span></summary><ul class="chips">${li(c[1].map(marcar))}</ul><p class="etq">Líneas relacionadas (orientativo)</p>${lineasRel(c)}</details>`).join(""):`<p>No hay coincidencias. Prueba con “salud”, “inclusión” o “comunitaria”.</p>`;
+  $("#vlista").innerHTML=v.length?v.map(c=>`<details style="--h:${HUES[CAMPOS.indexOf(c)]}"${cQ?" open":""}><summary>${ic(CAMPOS.indexOf(c))}${marcar(c[0])}<span>${c[1].length} áreas</span></summary><ul class="chips">${li(c[1].map(marcar))}</ul><p class="etq">Líneas relacionadas (orientativo)</p>${lineasRel(c)}</details>`).join(""):`<p>No hay coincidencias. Prueba con “salud”, “inclusión” o “comunitaria”.</p>`;
 }
 function resumen(){
   const v=CAMPOS.filter(coincide);
@@ -512,9 +549,10 @@ $("#ficha").addEventListener("click",async e=>{
   }
 });
 /* ===== Niveles de acción a partir del mapa ===== */
-const chipC=i=>`<li class="cc" style="--h:${HUES[i]}"><button type="button" class="chip-c" data-c="${i}">${CAMPOS[i][0]}</button></li>`;
+const chipC=i=>`<li class="cc" style="--h:${HUES[i]}"><button type="button" class="chip-c" data-c="${i}">${ic(i,16)}${CAMPOS[i][0]}</button></li>`;
 $("#niv-lineas").innerHTML=LINEAS.map((l,j)=>`<h4 style="margin:14px 0 6px">Línea ${j+1}: ${l.n}</h4><ul class="chips">${CAMPOS.map((c,i)=>c[2].includes(j)?chipC(i):"").join("")}</ul>`).join("");
 $("#niv-campos").innerHTML=CAMPOS.map((c,i)=>chipC(i)).join("");
+$("#esq-l").textContent=LINEAS.length;$("#esq-c").textContent=CAMPOS.length;$("#esq-a").textContent=CAMPOS.reduce((s,c)=>s+c[1].length,0);
 $("#niv-n").textContent=CAMPOS.length;
 $("#niv-a").textContent=CAMPOS.reduce((s,c)=>s+c[1].length,0);
 /* Un clic en un campo de "Niveles de acción" lo abre en el mapa */
@@ -527,3 +565,4 @@ mostrarLinea(0,false);mostrarArea(0,false);
 </script>
 </body>
 </html>
+
